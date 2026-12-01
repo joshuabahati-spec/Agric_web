@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MSWC · Makanga Sourcings World Connect</title>
+<meta name="description" content="Premium Ugandan beans, soybeans and sesame for global buyers. We don't just sell goods, we build bridges.">
+<meta name="theme-color" content="#0f2a1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0b1a12; --forest:#0f2a1c; --forest2:#143824; --leaf:#1f5a3a; --moss:#8cb25a;
+  --cream:#fbf8f0; --sand:#f2eadb; --gold:#e4ab3c; --gold2:#f3cf83; --terra:#b4542f;
+  --tx:#1a2a20; --mu:#5d6b62; --line:rgba(15,42,28,.12);
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);color:var(--tx);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 22px}
+section{padding:96px 0;position:relative}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(40px,8vw,72px);margin-bottom:18px}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf);margin-bottom:18px}
+.eyebrow::before{content:"";width:30px;height:2px;background:currentColor;border-radius:2px}
+.dark .eyebrow{color:var(--gold)}
+.lead{font-size:18px;color:var(--mu);max-width:560px}
+.dark .lead{color:rgba(251,248,240,.7)}
+
+/* progress */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--moss));z-index:200}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font:700 15px var(--sans);text-decoration:none;padding:16px 28px;border-radius:999px;transition:transform .25s,box-shadow .25s,background .25s;will-change:transform}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 10px 30px rgba(228,171,60,.35)}
+.btn-gold:hover{background:var(--gold2);box-shadow:0 14px 38px rgba(228,171,60,.5)}
+.btn-line{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 1.5px rgba(251,248,240,.35)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--gold2)}
+.btn-dark{background:var(--forest);color:var(--cream)}
+.btn-dark:hover{background:var(--leaf)}
+.btn.sm{padding:11px 20px;font-size:14px}
+.arrow{transition:transform .25s}.btn:hover .arrow{transform:translateX(4px)}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:100;transition:background .3s,box-shadow .3s}
+header.sc{background:rgba(11,26,18,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px;color:var(--cream)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#c98a1c);display:grid;place-items:center;color:var(--ink);font:800 15px var(--sans);letter-spacing:-.02em}
+.logo b{display:block;font:800 17px var(--sans);letter-spacing:.06em;line-height:1}
+.logo small{display:block;font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;margin-top:3px}
+nav.main{display:none;gap:30px;font-size:14px;font-weight:600}
+nav.main a{text-decoration:none;opacity:.78;transition:.2s}
+nav.main a:hover{opacity:1;color:var(--gold2)}
+.hd-right{display:flex;align-items:center;gap:12px}
+#burger{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.08);color:var(--cream);cursor:pointer}
+#burger svg{width:22px;height:22px}
+.hd-cta{display:none}
+#drawer{position:fixed;inset:72px 0 auto 0;background:rgba(11,26,18,.97);backdrop-filter:blur(14px);padding:10px 22px 26px;display:none;flex-direction:column;z-index:99}
+#drawer.open{display:flex}
+#drawer a{color:var(--cream);text-decoration:none;font:400 30px var(--serif);padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+@media(min-width:900px){nav.main{display:flex}#burger{display:none}.hd-cta{display:inline-flex}#drawer{display:none!important}}
+
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;color:var(--cream);overflow:hidden;
+  background:radial-gradient(900px 600px at 82% 30%,rgba(140,178,90,.22),transparent 60%),radial-gradient(700px 500px at 0% 100%,rgba(228,171,60,.14),transparent 65%),linear-gradient(180deg,var(--ink),var(--forest))}
+.hero .wrap{display:grid;gap:30px;align-items:center}
+@media(min-width:960px){.hero .wrap{grid-template-columns:1.1fr .9fr}}
+.hero-tag{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;margin-bottom:26px}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:var(--moss);box-shadow:0 0 0 4px rgba(140,178,90,.25);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(140,178,90,0)}}
+.hero h1{font-size:clamp(46px,11.5vw,84px);margin-bottom:24px}
+@media(min-width:960px){.hero h1{font-size:clamp(60px,6.4vw,92px)}}
+.hero h1 span{display:block}
+.hero p{font-size:18px;opacity:.78;max-width:500px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.mini{display:flex;gap:34px;flex-wrap:wrap;margin-top:46px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14)}
+.mini div{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.mini b{display:block;font:400 46px var(--serif);letter-spacing:0;text-transform:none;color:var(--gold2);opacity:1;line-height:1.1}
+.globe{position:relative;width:min(92vw,520px);aspect-ratio:1;margin:0 auto}
+.globe>svg{position:absolute;inset:0;width:100%;height:100%}
+.arc{fill:none;stroke:var(--gold2);stroke-width:1.6;stroke-dasharray:3 9;stroke-linecap:round;animation:flow 2.4s linear infinite;opacity:.9}
+.arc.b{animation-duration:3.2s}.arc.c{animation-duration:2.8s}
+@keyframes flow{to{stroke-dashoffset:-48}}
+.node{fill:var(--moss)}
+.ring{fill:none;stroke:var(--moss);stroke-width:1.4;transform-box:fill-box;transform-origin:center;animation:ring 2.8s ease-out infinite}
+.ring.d2{animation-delay:.9s}.ring.d3{animation-delay:1.8s}
+@keyframes ring{0%{transform:scale(.5);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.orb{position:absolute;width:26%;aspect-ratio:1;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45));animation:bob 7s ease-in-out infinite;transition:transform .3s ease-out}
+.orb svg{width:100%;height:100%;display:block}
+.orb.o1{left:2%;top:4%}.orb.o2{right:0;top:42%;animation-delay:-2s;width:22%}.orb.o3{left:30%;bottom:-2%;animation-delay:-4s;width:24%}
+@keyframes bob{50%{margin-top:-14px}}
+.lbl{position:absolute;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(11,26,18,.7);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.lbl.k{left:14%;top:70%;color:var(--gold2)}
+.lbl.w{right:6%;top:18%}
+.scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;display:none}
+.scrollcue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;background:var(--gold2);border-radius:2px;animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@media(min-width:960px){.scrollcue{display:block}}
+
+/* marquee */
+.marq{background:var(--gold);color:var(--ink);overflow:hidden;white-space:nowrap;padding:16px 0;border-block:2px solid var(--ink)}
+.marq div{display:inline-block;animation:slide 34s linear infinite;font:400 30px var(--serif);letter-spacing:.02em}
+.marq span{margin:0 22px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* products */
+#products{background:var(--cream)}
+.ptabs{display:flex;gap:10px;margin:34px 0 28px;flex-wrap:wrap}
+.ptab{cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--tx);font:700 15px var(--sans);padding:13px 24px;border-radius:999px;transition:.25s}
+.ptab[aria-selected=true]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.pbox{display:grid;gap:30px;background:var(--forest);color:var(--cream);border-radius:34px;padding:28px;overflow:hidden;position:relative}
+@media(min-width:820px){.pbox{grid-template-columns:.9fr 1.1fr;padding:46px;gap:50px;align-items:center}}
+.pbox::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 400px at 20% 20%,rgba(140,178,90,.2),transparent 70%);pointer-events:none}
+.part{position:relative;width:min(78vw,380px);margin:0 auto;aspect-ratio:1}
+.part svg{width:100%;height:100%;display:block;filter:drop-shadow(0 24px 34px rgba(0,0,0,.5));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pbox.swap .part svg{transform:scale(.88) rotate(-8deg)}
+.pinfo{position:relative}
+.pinfo .kind{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.pinfo h3{font-size:clamp(48px,9vw,84px);margin:10px 0 14px}
+.pinfo p{opacity:.78;max-width:480px}
+.pts{list-style:none;margin:22px 0 28px;display:grid;gap:10px}
+.pts li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.pts li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--moss) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.6L13 6.8' fill='none' stroke='%230b1a12' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* journey */
+#journey{background:var(--sand)}
+.jwrap{margin-top:42px}
+.jtrack{position:relative;display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding:24px 4px 18px}
+.jtrack::-webkit-scrollbar{display:none}
+.jin{position:relative;display:flex;min-width:100%}
+.jbar{position:absolute;left:calc(100%/12);right:calc(100%/12);top:26px;height:4px;background:rgba(15,42,28,.12);border-radius:4px;pointer-events:none}
+.jfill{height:100%;width:0;background:linear-gradient(90deg,var(--moss),var(--gold));border-radius:4px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.jstep{flex:1 0 118px;display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;cursor:pointer;position:relative;color:var(--mu);padding:0 4px}
+.jdot{width:52px;height:52px;border-radius:50%;background:var(--cream);border:2px solid var(--line);display:grid;place-items:center;font:700 17px var(--sans);color:var(--mu);transition:.35s;position:relative;z-index:1}
+.jstep span{font-size:13px;font-weight:700;text-align:center;max-width:110px;line-height:1.3}
+.jstep.done .jdot{background:var(--moss);border-color:var(--moss);color:var(--ink)}
+.jstep.on .jdot{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:scale(1.18);box-shadow:0 0 0 8px rgba(228,171,60,.25)}
+.jstep.on span{color:var(--ink)}
+.jcard{margin-top:22px;background:var(--cream);border-radius:28px;padding:30px;display:grid;gap:18px;min-height:230px;box-shadow:0 1px 0 var(--line);animation:none}
+@media(min-width:760px){.jcard{grid-template-columns:auto 1fr auto;align-items:center;gap:34px;padding:38px 44px}}
+.jnum{font:400 clamp(90px,16vw,150px) var(--serif);color:var(--gold);line-height:.8}
+.jcard h3{font-size:clamp(32px,5vw,46px);margin-bottom:8px}
+.jcard p{color:var(--mu);max-width:520px}
+.jnav{display:flex;gap:10px}
+.jnav button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;transition:.2s;color:var(--tx)}
+.jnav button:hover:not(:disabled){background:var(--forest);color:var(--cream);border-color:var(--forest)}
+.jnav button:disabled{opacity:.3;cursor:default}
+.jnav svg{width:20px;height:20px}
+.fade{animation:fadeup .5s both}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* impact */
+.dark{background:var(--forest);color:var(--cream)}
+#impact::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 100% 0%,rgba(140,178,90,.18),transparent 65%);pointer-events:none}
+.ig{display:grid;gap:16px;margin-top:44px}
+@media(min-width:800px){.ig{grid-template-columns:repeat(3,1fr)}}
+.ic{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:32px;transition:.35s;position:relative;overflow:hidden}
+.ic:hover{transform:translateY(-6px);background:rgba(255,255,255,.08);border-color:rgba(228,171,60,.5)}
+.ic .big{font:400 78px var(--serif);color:var(--gold);line-height:1;margin-bottom:12px}
+.ic h3{font-size:32px;margin-bottom:10px}
+.ic p{opacity:.72;font-size:15px}
+.store{margin-top:16px;display:grid;gap:24px;background:linear-gradient(135deg,var(--gold),#d19528);color:var(--ink);border-radius:30px;padding:34px}
+@media(min-width:800px){.store{grid-template-columns:1fr auto;align-items:center;padding:42px 48px}}
+.store h3{font-size:clamp(34px,5.5vw,54px);margin-bottom:8px}
+.store p{max-width:560px;opacity:.85}
+
+/* updates */
+#updates{background:var(--cream)}
+.ug{display:grid;gap:16px;margin-top:40px}
+@media(min-width:700px){.ug{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.ug{grid-template-columns:repeat(4,1fr)}}
+.uc{border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line);display:flex;flex-direction:column;transition:.35s;text-decoration:none}
+.uc:hover{transform:translateY(-6px);box-shadow:0 22px 40px rgba(15,42,28,.12)}
+.uc .img{height:150px;position:relative;overflow:hidden}
+.uc .img svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s}
+.uc:hover .img svg{transform:scale(1.08)}
+.uc .tx{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.uc small{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf)}
+.uc h3{font-size:28px}
+.uc p{font-size:14px;color:var(--mu);flex:1}
+.uc .more{font-size:14px;font-weight:700;display:inline-flex;gap:6px;align-items:center;color:var(--ink)}
+
+/* quote */
+#quote{background:var(--ink);color:var(--cream);overflow:hidden}
+#quote::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 0% 0%,rgba(228,171,60,.14),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(140,178,90,.16),transparent 60%);pointer-events:none}
+.qg{display:grid;gap:34px;margin-top:40px;position:relative}
+@media(min-width:960px){.qg{grid-template-columns:1.15fr .85fr;gap:50px}}
+form{display:grid;gap:34px}
+.fl{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);display:block;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{cursor:pointer;padding:13px 22px;border-radius:999px;border:1.5px solid rgba(255,255,255,.2);font-weight:700;font-size:15px;transition:.25s;user-select:none}
+.chips input:checked+label{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.chips input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:3px}
+.f2{display:grid;gap:18px}
+@media(min-width:620px){.f2{grid-template-columns:1fr 1fr}}
+.f2.q{grid-template-columns:1fr 1fr}
+.fld{display:block}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;font:500 16px var(--sans);color:var(--cream);background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);border-radius:16px;padding:15px 16px;transition:.2s;color-scheme:dark}
+input::placeholder,textarea::placeholder{color:rgba(251,248,240,.38)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);background:rgba(255,255,255,.1)}
+select option{background:#0f2a1c;color:#fbf8f0}
+.err{color:#ff9d84;font-size:14px;min-height:20px;font-weight:600}
+.slip{position:sticky;top:96px;background:var(--cream);color:var(--tx);border-radius:26px;padding:28px;box-shadow:0 30px 60px rgba(0,0,0,.4);align-self:start}
+.slip{border-top:6px solid var(--gold)}
+#quote .eyebrow{color:var(--gold)}
+#quote .lead{color:rgba(251,248,240,.72)}
+.slip h3{font-size:34px;margin-bottom:4px}
+.slip .sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-bottom:18px}
+.srow{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px dashed rgba(15,42,28,.22);font-size:15px}
+.srow span:first-child{color:var(--mu);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding-top:2px}
+.srow span:last-child{font-weight:700;text-align:right}
+.srow .empty{color:#a9b0ab;font-weight:500}
+.slip .btn{width:100%;margin-top:20px}
+.wa{width:20px;height:20px;fill:currentColor}
+
+/* contact */
+#contact{background:var(--sand)}
+.cg{display:grid;gap:16px;margin-top:38px}
+@media(min-width:760px){.cg{grid-template-columns:repeat(3,1fr)}}
+.cc{background:var(--cream);border-radius:26px;padding:30px;display:block;text-decoration:none;transition:.3s;box-shadow:0 1px 0 var(--line)}
+a.cc:hover{transform:translateY(-5px);box-shadow:0 20px 36px rgba(15,42,28,.12)}
+.cc .ci{width:50px;height:50px;border-radius:16px;background:var(--forest);color:var(--gold2);display:grid;place-items:center;margin-bottom:18px}
+.cc .ci svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cc small{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);margin-bottom:4px}
+.cc b{font:400 28px var(--serif)}
+
+footer{background:var(--ink);color:rgba(251,248,240,.6);padding:50px 0 120px;font-size:13px}
+.ft{display:flex;flex-direction:column;gap:22px}
+@media(min-width:760px){.ft{flex-direction:row;justify-content:space-between;align-items:flex-end}}
+footer .logo{color:var(--cream)}
+footer p{max-width:520px}
+
+/* floating whatsapp */
+#wa{position:fixed;right:18px;bottom:18px;z-index:120;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.45);transition:.25s;text-decoration:none}
+#wa:hover{transform:scale(1.08)}
+#wa svg{width:30px;height:30px;fill:#fff}
+
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.1s}.js .rv.d2{transition-delay:.2s}.js .rv.d3{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div id="prog"></div>
+
+<header id="hd">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="MSWC home"><span class="mark">M</span><span><b>MSWC</b><small>Sourcings World Connect</small></span></a>
+    <nav class="main" aria-label="Main"><a href="#products">Products</a><a href="#journey">How we work</a><a href="#impact">Impact</a><a href="#updates">Updates</a><a href="#contact">Contact</a></nav>
+    <div class="hd-right">
+      <a class="btn btn-gold sm hd-cta" href="#quote">Request a quote</a>
+      <button id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div id="drawer"><a href="#products">Products</a><a href="#journey">How we work</a><a href="#impact">Impact</a><a href="#updates">Updates</a><a href="#quote">Request a quote</a><a href="#contact">Contact</a></div>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="hero-tag"><i></i>Uganda · Exporting to the world</div>
+      <h1><span>We don't just</span><span>sell goods.</span><span>We build <em>bridges.</em></span></h1>
+      <p>Premium Ugandan beans, soybeans and sesame, sourced from farmers and cooperatives and delivered to buyers across the globe.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#quote">Request a quote <span class="arrow">→</span></a>
+        <a class="btn btn-line" href="#products">Explore products</a>
+      </div>
+      <div class="mini">
+        <div><b data-count="3">0</b>Core crops</div>
+        <div><b data-count="6">0</b>Steps, farm to buyer</div>
+        <div><b>1</b>Message away</div>
+      </div>
+    </div>
+    <div class="globe" id="globe">
+      <svg viewBox="0 0 520 520" aria-hidden="true">
+        <defs>
+          <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#8cb25a" opacity=".38"/></pattern>
+          <radialGradient id="gl" cx="40%" cy="35%"><stop offset="0" stop-color="#8cb25a" stop-opacity=".25"/><stop offset="1" stop-color="#8cb25a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle cx="260" cy="260" r="232" fill="url(#gl)"/>
+        <circle cx="260" cy="260" r="232" fill="url(#dots)"/>
+        <circle cx="260" cy="260" r="232" fill="none" stroke="rgba(255,255,255,.14)"/>
+        <circle cx="260" cy="260" r="176" fill="none" stroke="rgba(255,255,255,.07)" stroke-dasharray="2 8"/>
+        <path class="arc" d="M180 330 Q 230 130 400 150"/>
+        <path class="arc b" d="M180 330 Q 330 430 455 285"/>
+        <path class="arc c" d="M180 330 Q 150 150 330 78"/>
+        <path class="arc" d="M180 330 Q 60 290 92 150"/>
+        <path class="arc b" d="M180 330 Q 190 445 300 462"/>
+        <g class="node"><circle cx="400" cy="150" r="5"/><circle cx="455" cy="285" r="5"/><circle cx="330" cy="78" r="5"/><circle cx="92" cy="150" r="5"/><circle cx="300" cy="462" r="5"/></g>
+        <circle class="ring" cx="400" cy="150" r="6"/><circle class="ring d2" cx="455" cy="285" r="6"/><circle class="ring d3" cx="330" cy="78" r="6"/>
+        <circle cx="180" cy="330" r="9" fill="#e4ab3c"/><circle class="ring" cx="180" cy="330" r="10" stroke="#e4ab3c"/><circle class="ring d2" cx="180" cy="330" r="10" stroke="#e4ab3c"/>
+      </svg>
+      <div class="orb o1" data-depth="26" data-crop="beans"></div>
+      <div class="orb o2" data-depth="-20" data-crop="sesame"></div>
+      <div class="orb o3" data-depth="14" data-crop="soy"></div>
+      <span class="lbl k">Kampala, Uganda</span>
+      <span class="lbl w">Buyers worldwide</span>
+    </div>
+  </div>
+  <div class="scrollcue" aria-hidden="true"></div>
+</div>
+
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="products">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Our products</div>
+      <h2>From Ugandan soil to <em style="color:var(--leaf)">your shelf.</em></h2>
+      <p class="lead">Dried legumes and oilseeds, grown by smallholder farmers and prepared for international markets.</p>
+    </div>
+    <div class="ptabs rv" role="tablist" id="ptabs"></div>
+    <div class="pbox rv" id="pbox">
+      <div class="part" id="part"></div>
+      <div class="pinfo">
+        <div class="kind" id="pk"></div>
+        <h3 id="pn"></h3>
+        <p id="pd"></p>
+        <ul class="pts" id="pp"></ul>
+        <button class="btn btn-gold" id="padd">Add to quote <span class="arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">How we work</div>
+      <h2>Six steps from farm to <em style="color:var(--leaf)">buyer.</em></h2>
+      <p class="lead">Tap through the journey to see how each shipment is built.</p>
+    </div>
+    <div class="jwrap rv">
+      <div class="jtrack" id="jt"><div class="jin" id="jin"><div class="jbar"><div class="jfill" id="jf"></div></div></div></div>
+      <div class="jcard" id="jc" aria-live="polite">
+        <div class="jnum" id="jn">1</div>
+        <div><h3 id="jh"></h3><p id="jp"></p></div>
+        <div class="jnav">
+          <button id="jprev" aria-label="Previous step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button id="jnext" aria-label="Next step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impact" class="dark">
+  <div class="wrap" style="position:relative">
+    <div class="rv">
+      <div class="eyebrow">Our impact</div>
+      <h2>Built for the people behind the <em>harvest.</em></h2>
+      <p class="lead">Our mission is to open the door to global markets for the farmers who are too often left outside it.</p>
+    </div>
+    <div class="ig">
+      <div class="ic rv"><div class="big">01</div><h3>Smallholder &amp; youth farmers</h3><p>Direct routes to international buyers, with support on storage, crop choices and reducing post-harvest loss.</p></div>
+      <div class="ic rv d1"><div class="big">02</div><h3>Women farmers</h3><p>Fair access to markets and partnerships through farmer cooperatives and trusted experts.</p></div>
+      <div class="ic rv d2"><div class="big">03</div><h3>Farmers with disabilities</h3><p>Inclusion is part of the supply chain, not an afterthought. Every farmer deserves a place at the table.</p></div>
+    </div>
+    <div class="store rv">
+      <div><h3>Storage that protects the harvest.</h3><p>Post-harvest loss hits small farmers hardest. Proper warehousing keeps produce dry, clean and market-ready until it ships. Ask us about warehouse capacity for your order.</p></div>
+      <a class="btn btn-dark" href="#quote" data-note="Warehouse capacity enquiry">Ask about capacity <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="updates">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Updates</div>
+      <h2>From the <em style="color:var(--leaf)">field.</em></h2>
+    </div>
+    <div class="ug" id="ug"></div>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="wrap" style="position:relative">
+    <div class="rv">
+      <div class="eyebrow">Request a quote</div>
+      <h2>Tell us what you <em>need.</em></h2>
+      <p class="lead">Build your request below. It opens WhatsApp with everything filled in, ready to send.</p>
+    </div>
+    <div class="qg">
+      <form id="qf" novalidate>
+        <div>
+          <span class="fl">1 · Products</span>
+          <div class="chips" id="qchips"></div>
+        </div>
+        <div>
+          <span class="fl">2 · Volume &amp; destination</span>
+          <div class="f2 q">
+            <label class="fld"><input type="number" id="qq" min="1" placeholder="Quantity" inputmode="numeric" aria-label="Quantity"></label>
+            <label class="fld"><select id="qu" aria-label="Unit"><option>tonnes</option><option>20ft containers</option><option>40ft containers</option></select></label>
+          </div>
+          <div class="f2" style="margin-top:18px">
+            <label class="fld"><input type="text" id="qd" placeholder="Destination country or port" aria-label="Destination"></label>
+            <label class="fld"><select id="qt" aria-label="Trade terms"><option value="">Trade terms (optional)</option><option>EXW</option><option>FOB</option><option>CFR</option><option>CIF</option></select></label>
+          </div>
+        </div>
+        <div>
+          <span class="fl">3 · About you</span>
+          <div class="f2">
+            <label class="fld"><input type="text" id="qn" placeholder="Your name" autocomplete="name" aria-label="Your name"></label>
+            <label class="fld"><input type="text" id="qc" placeholder="Company" autocomplete="organization" aria-label="Company"></label>
+            <label class="fld"><input type="email" id="qe" placeholder="Email" autocomplete="email" aria-label="Email"></label>
+            <label class="fld"><input type="tel" id="qp" placeholder="Phone / WhatsApp" autocomplete="tel" aria-label="Phone"></label>
+          </div>
+          <label class="fld" style="margin-top:18px"><textarea id="qm" rows="3" placeholder="Specifications, packaging or anything else we should know" aria-label="Message"></textarea></label>
+        </div>
+        <div class="err" id="qerr" role="alert"></div>
+        <button class="btn btn-gold" type="submit"><svg class="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.3 1.4z"/></svg> Send on WhatsApp</button>
+      </form>
+      <aside class="slip rv" aria-label="Quote summary">
+        <h3>Your request</h3>
+        <div class="sub">Live summary</div>
+        <div class="srow"><span>Products</span><span id="sp"><i class="empty">Choose above</i></span></div>
+        <div class="srow"><span>Volume</span><span id="sv"><i class="empty">—</i></span></div>
+        <div class="srow"><span>To</span><span id="sd"><i class="empty">—</i></span></div>
+        <div class="srow"><span>Terms</span><span id="st"><i class="empty">—</i></span></div>
+        <div class="srow"><span>From</span><span id="sn"><i class="empty">—</i></span></div>
+        <p style="font-size:13px;color:var(--mu);margin-top:16px">We reply with specifications, availability and pricing for your order.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's build a <em style="color:var(--leaf)">bridge.</em></h2>
+    </div>
+    <div class="cg">
+      <a class="cc rv" href="tel:+256759711803"><div class="ci"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><small>Call us</small><b>+256 759 711 803</b></a>
+      <a class="cc rv d1" href="https://wa.me/256759711803" target="_blank" rel="noopener"><div class="ci"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg></div><small>WhatsApp</small><b>Message us now</b></a>
+      <div class="cc rv d2"><div class="ci"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><small>Visit</small><b>Buziga, Kampala, Uganda</b></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <div>
+      <a class="logo" href="#top"><span class="mark">M</span><span><b>MSWC</b><small>Makanga Sourcings World Connect</small></span></a>
+      <p style="margin-top:16px">Design concept prepared for MSWC. Not the official website. Content is based on the company's public site and should be confirmed by the client.</p>
+    </div>
+    <div>Beans · Soybeans · Sesame · Uganda</div>
+  </div>
+</footer>
+
+<a id="wa" href="https://wa.me/256759711803" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.3 1.4z"/></svg></a>
+
+<script>
+const WA="256759711803";
+const $=id=>document.getElementById(id);
+
+/* ---------- crop art (original, generated) ---------- */
+const CROPS={
+  beans:{n:44,rx:12,ry:7.4,R:62,cols:["#8f2f22","#a8402b","#7a2419","#b5543a","#6e1f17"]},
+  soy:{n:64,rx:7.6,ry:6.8,R:66,cols:["#ead58f","#dcc171","#f1df9f","#e3cb7d"]},
+  sesame:{n:170,rx:4.8,ry:2.5,R:68,cols:["#f8f1de","#efe3c4","#e6d6ad","#fffaf0"]}
+};
+function pile(key){
+  const c=CROPS[key];let s=key.length*977+13;
+  const r=()=>(s=(s*16807)%2147483647)/2147483647;
+  let out='<svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="94" fill="#0a1a11" stroke="#e4ab3c" stroke-width="2.5"/><circle r="84" fill="#15281c"/>';
+  for(let i=0;i<c.n;i++){
+    const a=r()*6.283,d=Math.sqrt(r())*c.R,x=(Math.cos(a)*d).toFixed(1),y=(Math.sin(a)*d).toFixed(1);
+    const rot=(r()*180).toFixed(0),col=c.cols[Math.floor(r()*c.cols.length)];
+    out+=`<g transform="translate(${x} ${y}) rotate(${rot})"><ellipse rx="${c.rx}" ry="${c.ry}" fill="${col}"/><ellipse cx="${-c.rx*.25}" cy="${-c.ry*.3}" rx="${c.rx*.45}" ry="${c.ry*.22}" fill="#fff" opacity=".28"/>${key==="beans"?`<ellipse cx="${c.rx*.1}" cy="${c.ry*.1}" rx="${c.rx*.18}" ry="${c.ry*.5}" fill="#f1dcc0" opacity=".85"/>`:""}</g>`;
+  }
+  return out+'</svg>';
+}
+document.querySelectorAll(".orb").forEach(o=>o.innerHTML=pile(o.dataset.crop));
+
+/* ---------- data ---------- */
+const PRODUCTS=[
+ {id:"beans",name:"Beans",kind:"Dried legumes",art:"beans",d:"Hardy, protein-rich dried beans grown by Ugandan smallholders and prepared for export.",pts:["Grown and sourced in Uganda","Supplied to international buyers","Specifications, grades and packaging on request"]},
+ {id:"soybeans",name:"Soybeans",kind:"Dried legumes",art:"soy",d:"A versatile crop for food and feed markets, sourced through farmer cooperatives.",pts:["Sourced through cooperatives and farmer groups","Prepared with storage that reduces post-harvest loss","Specifications, grades and packaging on request"]},
+ {id:"sesame",name:"Sesame",kind:"Oilseed",art:"sesame",d:"Uganda's sesame is valued for its flavour and oil content in food and processing markets.",pts:["Grown and sourced in Uganda","Documentation and logistics handled for export","Specifications, grades and packaging on request"]}
+];
+const STEPS=[
+ ["Farmers & cooperatives","It starts on the farm. We work with smallholder and youth farmers, women and farmers with disabilities, organised through cooperatives so quality and supply stay dependable."],
+ ["Collection","Harvests are gathered from farmer groups and brought together, so buyers get volume without losing the link back to the farm."],
+ ["Storage","Dry, clean storage protects the crop and cuts post-harvest loss, which is where small farmers lose the most."],
+ ["Quality & documents","Every shipment needs the right paperwork and checks. We prepare the documentation buyers and customs expect."],
+ ["Logistics","Transport from warehouse to port and onward, coordinated so goods move smoothly and on time."],
+ ["Delivered to buyer","The bridge is complete: Ugandan produce on its way to your business, with one team to talk to throughout."]
+];
+const UPDATES=[
+ ["Farm capabilities","The farms and farmer groups behind our supply.","#1f5a3a","#8cb25a"],
+ ["Documentation & logistics","What exporters need on paper, and how shipments move to port.","#143824","#e4ab3c"],
+ ["Sesame","What buyers look for in Ugandan sesame.","#6e4b1f","#f3cf83"],
+ ["Legumes","Beans and soybeans, from harvest to export.","#7a2419","#e8a07a"]
+];
+
+/* marquee */
+$("mq").innerHTML=(()=>{const s=["Beans","Soybeans","Sesame","Uganda to the world","Farmer-first","Built on bridges"].map(t=>`<span>${t}</span><span>✦</span>`).join("");return s+s+s+s})();
+
+/* ---------- products ---------- */
+let pi=0,pick=new Set();
+$("ptabs").innerHTML=PRODUCTS.map((p,i)=>`<button class="ptab" role="tab" aria-selected="${i===0}" data-i="${i}">${p.name}</button>`).join("");
+function showProduct(i){
+  pi=i;const p=PRODUCTS[i];
+  const box=$("pbox");box.classList.add("swap");
+  setTimeout(()=>{
+    $("part").innerHTML=pile(p.art);$("pk").textContent=p.kind;$("pn").textContent=p.name;$("pd").textContent=p.d;
+    $("pp").innerHTML=p.pts.map(x=>`<li>${x}</li>`).join("");
+    box.classList.remove("swap");
+  },180);
+  document.querySelectorAll(".ptab").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+}
+$("ptabs").addEventListener("click",e=>{const b=e.target.closest(".ptab");if(b)showProduct(+b.dataset.i)});
+$("part").innerHTML=pile("beans");
+const p0=PRODUCTS[0];$("pk").textContent=p0.kind;$("pn").textContent=p0.name;$("pd").textContent=p0.d;$("pp").innerHTML=p0.pts.map(x=>`<li>${x}</li>`).join("");
+$("padd").addEventListener("click",()=>{
+  const el=document.querySelector(`#qchips input[value="${PRODUCTS[pi].name}"]`);
+  if(el&&!el.checked){el.checked=true;sync()}
+  $("quote").scrollIntoView({behavior:"smooth"});
+});
+
+/* ---------- journey ---------- */
+let ji=0;
+$("jin").insertAdjacentHTML("beforeend",STEPS.map((s,i)=>`<button class="jstep" data-i="${i}" aria-label="Step ${i+1}: ${s[0]}"><div class="jdot">${i+1}</div><span>${s[0]}</span></button>`).join(""));
+function showStep(i,anim){
+  ji=i;
+  document.querySelectorAll(".jstep").forEach((b,j)=>{b.classList.toggle("on",j===i);b.classList.toggle("done",j<i)});
+  $("jf").style.width=(i/(STEPS.length-1)*100)+"%";
+  $("jn").textContent=i+1;$("jh").textContent=STEPS[i][0];$("jp").textContent=STEPS[i][1];
+  $("jprev").disabled=i===0;$("jnext").disabled=i===STEPS.length-1;
+  const c=$("jc");c.classList.remove("fade");void c.offsetWidth;if(anim!==false)c.classList.add("fade");
+  const b=document.querySelectorAll(".jstep")[i],t=$("jt");
+  if(t.scrollWidth>t.clientWidth)t.scrollTo({left:b.offsetLeft-t.clientWidth/2+b.offsetWidth/2,behavior:"smooth"});
+}
+$("jt").addEventListener("click",e=>{const b=e.target.closest(".jstep");if(b)showStep(+b.dataset.i)});
+$("jprev").addEventListener("click",()=>showStep(Math.max(0,ji-1)));
+$("jnext").addEventListener("click",()=>showStep(Math.min(STEPS.length-1,ji+1)));
+showStep(0,false);
+/* gentle autoplay until the visitor interacts */
+let auto=null,touched=false;
+["click","touchstart","keydown"].forEach(ev=>$("journey").addEventListener(ev,()=>{touched=true;clearInterval(auto)},{passive:true}));
+new IntersectionObserver(es=>{es.forEach(x=>{
+  clearInterval(auto);
+  if(x.isIntersecting&&!touched&&!matchMedia("(prefers-reduced-motion:reduce)").matches){auto=setInterval(()=>showStep((ji+1)%STEPS.length),3600)}
+})},{threshold:.4}).observe($("jc"));
+
+/* ---------- updates ---------- */
+$("ug").innerHTML=UPDATES.map((u,i)=>`<a class="uc rv d${i%4}" href="#quote"><div class="img"><svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="${u[2]}"/><circle cx="240" cy="30" r="90" fill="${u[3]}" opacity=".35"/><circle cx="60" cy="150" r="80" fill="${u[3]}" opacity=".22"/><path d="M0 120Q75 80 150 110T300 90V150H0Z" fill="#000" opacity=".22"/></svg></div><div class="tx"><small>Update 0${i+1}</small><h3>${u[0]}</h3><p>${u[1]}</p><span class="more">Read more →</span></div></a>`).join("");
+
+/* ---------- quote builder ---------- */
+$("qchips").innerHTML=[...PRODUCTS.map(p=>p.name),"Other"].map((n,i)=>`<span><input type="checkbox" id="qc${i}" value="${n}"><label for="qc${i}">${n}</label></span>`).join("");
+const val=id=>$(id).value.trim();
+const setRow=(id,txt)=>{$(id).innerHTML=txt?txt.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])):'<i class="empty">—</i>'};
+function sync(){
+  const prods=[...document.querySelectorAll("#qchips input:checked")].map(i=>i.value);
+  setRow("sp",prods.join(", ")||"");if(!prods.length)$("sp").innerHTML='<i class="empty">Choose above</i>';
+  setRow("sv",val("qq")?`${val("qq")} ${$("qu").value}`:"");
+  setRow("sd",val("qd"));setRow("st",$("qt").value);
+  setRow("sn",[val("qn"),val("qc")].filter(Boolean).join(" · "));
+}
+$("qf").addEventListener("input",sync);$("qf").addEventListener("change",sync);
+let note="";
+document.querySelectorAll("[data-note]").forEach(a=>a.addEventListener("click",()=>{note=a.dataset.note;if(!$("qm").value)$("qm").value=note+". "}));
+$("qf").addEventListener("submit",e=>{
+  e.preventDefault();
+  const prods=[...document.querySelectorAll("#qchips input:checked")].map(i=>i.value);
+  if(!prods.length){$("qerr").textContent="Please choose at least one product.";return}
+  if(!val("qn")){$("qerr").textContent="Please add your name so we know who to reply to.";$("qn").focus();return}
+  $("qerr").textContent="";
+  const L=["Hello MSWC, I'd like a quote.","",`Products: ${prods.join(", ")}`];
+  if(val("qq"))L.push(`Quantity: ${val("qq")} ${$("qu").value}`);
+  if(val("qd"))L.push(`Destination: ${val("qd")}`);
+  if($("qt").value)L.push(`Terms: ${$("qt").value}`);
+  L.push("",`Name: ${val("qn")}`);
+  if(val("qc"))L.push(`Company: ${val("qc")}`);
+  if(val("qe"))L.push(`Email: ${val("qe")}`);
+  if(val("qp"))L.push(`Phone: ${val("qp")}`);
+  if(val("qm"))L.push("",val("qm"));
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(L.join("\n"))}`,"_blank","noopener");
+});
+sync();
+
+/* ---------- header, menu, progress ---------- */
+const hd=$("hd"),prog=$("prog");
+function onScroll(){
+  hd.classList.toggle("sc",scrollY>30);
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(h>0?scrollY/h*100:0)+"%";
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+const bg=$("burger"),dr=$("drawer");
+bg.addEventListener("click",()=>{const o=dr.classList.toggle("open");bg.setAttribute("aria-expanded",o)});
+dr.addEventListener("click",e=>{if(e.target.tagName==="A"){dr.classList.remove("open");bg.setAttribute("aria-expanded","false")}});
+
+/* ---------- hero parallax ---------- */
+const gl=$("globe");
+if(matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  document.querySelector(".hero").addEventListener("mousemove",e=>{
+    const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+    gl.querySelectorAll(".orb").forEach(o=>{const d=+o.dataset.depth;o.style.transform=`translate(${x*d}px,${y*d}px)`});
+  });
+}
+
+/* ---------- counters + reveal ---------- */
+function count(el){
+  const to=+el.dataset.count;let n=0;
+  const t=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(t)},260);
+}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const co=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){count(x.target);co.unobserve(x.target)}}),{threshold:.6});
+document.querySelectorAll("[data-count]").forEach(el=>co.observe(el));
+</script>
+</body>
+</html>
